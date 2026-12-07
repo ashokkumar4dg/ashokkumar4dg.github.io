@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-off-white: #EDEAE4;
+    --color-near-black: #0B0B12;
+    --color-orange: #F57C14;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+    background: var(--color-off-white);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-off-white);
+    color: var(--color-near-black);
+    overflow-x: hidden;
+  }
+
+  /* Only hide native cursor on devices with mouse/trackpad pointer */
+  @media (pointer: fine) {
+    body {
+      cursor: none;
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  /* Focus styles for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Reduced motion fallback */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Scrollbar hide for pinned sections */
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@layer utilities {
+  .ghost-text {
+    opacity: 0.07;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .clip-text {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  /* Mask for letter reveal animation */
+  .overflow-clip {
+    overflow: hidden;
+  }
+}
